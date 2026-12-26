@@ -1,0 +1,92 @@
+.catalog {
+  margin-top: 40px;
+  /* Leaves room for the floating header when we scroll to this section */
+  scroll-margin-top: 110px;
+}
+
+.hero ~ .catalog,
+.trust ~ .catalog {
+  margin-top: 44px;
+}
+
+.catalog:first-child {
+  margin-top: 0;
+}
+
+.catalog__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 22px;
+}
+
+.catalog__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.catalog__subtitle {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Category filter buttons */
+.filters {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto; /* on narrow phones the row can be swiped sideways */
+  padding: 4px;
+  margin: -4px;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filters__button {
+  flex: none;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.15s;
+}
+
+.filters__button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.filters__button:active {
+  transform: scale(0.96);
+}
+
+.filters__button--active,
+.filters__button--active:hover {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+}
+
+@media (max-width: 520px) {
+  .catalog__title {
+    font-size: 22px;
+  }
+}

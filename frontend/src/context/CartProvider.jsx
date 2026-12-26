@@ -51,16 +51,19 @@ function CartProvider({ children }) {
     noticeTimer.current = setTimeout(() => setNotice(null), 3000)
   }
 
-  // Runs one cart request and stores the cart the backend sends back
+  // Runs one cart request and stores the cart the backend sends back.
+  // Resolves to true if it was saved, false if not (buttons use this for feedback).
   async function saveChange(request, successText) {
     setBusy(true)
     try {
       const updatedCart = await request()
       setSaved({ userId, cart: updatedCart })
       if (successText) showNotice(successText, 'success')
+      return true
     } catch (error) {
       // Nothing was changed on screen, so there is nothing to undo. Just tell the user.
       showNotice(api.getErrorMessage(error), 'error')
+      return false
     } finally {
       setBusy(false)
     }

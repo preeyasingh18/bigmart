@@ -1,127 +1,385 @@
-.site-header {
-  background: #131921;
-  padding: 10px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 58px;
+/* ---------- Floating header ---------- */
+/* The wrapper sticks to the top of the screen and keeps the header
+   away from the screen edges, so it looks like it is floating */
+.site-header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 12px 16px 0;
 }
 
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.logo__mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  transition: transform 0.25s;
+}
+
+.logo:hover .logo__mark {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.logo__accent {
+  color: var(--primary);
+}
+
+/* Search box */
+.search {
+  position: relative;
+  flex: 1;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.search__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search__input {
+  width: 100%;
+  padding: 10px 40px 10px 42px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+.search__input::placeholder {
+  color: var(--muted);
+}
+
+.search__input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+/* Hides the browser's own clear button, we show our own */
+.search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search__clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translateY(-50%);
+  font-size: 18px;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.search__clear:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+
+/* Right-hand side of the header */
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  margin-left: auto;
+  min-height: 40px;
 }
 
-.site-header__nav .btn {
-  padding: 6px 16px;
-}
-
-.site-header__greeting {
-  color: #fff;
+.site-header__link {
+  padding: 8px 10px;
   font-size: 14px;
-  max-width: 180px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.site-header__link:hover {
+  color: var(--primary);
+}
+
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+.cart-link:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.cart-link__icon {
+  width: 20px;
+  height: 20px;
+}
+
+.cart-link__count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  color: #1f1300;
+  background: var(--accent);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-sizing: content-box;
+  animation: pop 0.35s ease;
+}
+
+.user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 170px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.user-chip__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 50%;
+}
+
+.user-chip__name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.site-header__link {
-  color: #fff;
-  font-size: 14px;
-  text-decoration: none;
-}
-
-.site-header__link:hover {
-  text-decoration: underline;
-}
-
-.site-header__cart {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.site-header__cart-count {
-  min-width: 22px;
-  padding: 0 6px;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 22px;
-  text-align: center;
-  color: #111;
-  background: #ffd814;
-  border-radius: 11px;
-}
-
-/* Short pop-up message at the bottom of the screen */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  max-width: calc(100% - 32px);
-  padding: 10px 18px;
-  font-size: 14px;
-  color: #fff;
-  background: #232f3e;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-}
-
-.toast--error {
-  background: #b12704;
-}
-
-.site-header__logo {
-  color: #fff;
-  font-size: 22px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
+/* ---------- Page area ---------- */
 .page {
   max-width: 1200px;
+  min-height: 60vh;
   margin: 0 auto;
-  padding: 24px;
+  padding: 28px 16px 56px;
 }
 
 .page__title {
   margin: 0 0 20px;
-  font-size: 26px;
-  font-weight: 600;
-  color: #111;
+  font-size: 28px;
+  font-weight: 800;
 }
 
 /* Loading, error and empty messages */
 .page__message {
-  margin: 0;
-  padding: 40px 20px;
+  margin: 0 auto;
+  max-width: 560px;
+  padding: 44px 24px;
   text-align: center;
-  color: #555;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  animation: fade-up 0.4s ease both;
 }
 
-.page__message--error {
-  color: #b12704;
-  border-color: #e6b8ae;
-}
-
-.page__message--error p {
+.page__message p {
   margin: 0 0 16px;
 }
 
-.page__message--error .btn {
-  flex: none;
-  padding: 8px 24px;
+.page__message p:last-child {
+  margin-bottom: 0;
+}
+
+.page__message-icon {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.page__message-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.page__message--error {
+  color: #991b1b;
+  background: var(--danger-soft);
+  border-color: #fecaca;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
 }
 
 /* Responsive grid: as many 240px+ columns as fit the screen */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  gap: 22px;
+}
+
+/* ---------- Toast: short pop-up message at the bottom ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.3);
+  translate: -50% 0;
+  animation: fade-up 0.3s ease both;
+}
+
+.toast--success::before {
+  content: '✓';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  background: var(--success);
+  border-radius: 50%;
+}
+
+.toast--error {
+  background: var(--danger);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 10px 14px;
+  }
+
+  /* The search box drops to its own row under the logo */
+  .search {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-header-wrap {
+    padding: 8px 8px 0;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .logo__mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .site-header__nav {
+    gap: 6px;
+  }
+
+  .site-header__nav .btn {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  /* Keep the avatar circle, hide the "Hi, name" text */
+  .user-chip__name {
+    display: none;
+  }
+
+  .page {
+    padding: 20px 12px 40px;
+  }
+
+  .page__title {
+    font-size: 24px;
+  }
 }

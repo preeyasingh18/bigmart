@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { useAuth } from '../context/authContext'
 import { useCart } from '../context/cartContext'
 import { getErrorMessage } from '../services/api'
+import CheckoutSteps from '../components/CheckoutSteps'
+import OrderSuccess from '../components/OrderSuccess'
 import './AuthForm.css' // reuses the form field styles
 import './Checkout.css'
 
@@ -23,38 +25,26 @@ function Checkout() {
 
   // ----- After the order is placed: show the confirmation -----
   if (placedOrder) {
-    return (
-      <div className="confirmation" role="status">
-        <h1 className="confirmation__title">Order placed, thank you!</h1>
-        <p className="confirmation__text">Your order ID is</p>
-        <p className="confirmation__id">{placedOrder.id}</p>
-        <p className="confirmation__text">
-          {placedOrder.items.reduce((sum, item) => sum + item.quantity, 0)} item(s), total{' '}
-          <strong>{formatPrice(placedOrder.total)}</strong>
-        </p>
-        <p className="confirmation__text">
-          Delivering to {placedOrder.shipping.name}, {placedOrder.shipping.address}
-        </p>
-        <Link to="/" className="btn btn--primary confirmation__button">
-          Continue shopping
-        </Link>
-      </div>
-    )
+    return <OrderSuccess order={placedOrder} />
   }
 
   // ----- Before that: the usual checks -----
   if (authLoading || loading) {
     return (
-      <p className="page__message" role="status">
+      <div className="page__message" role="status">
+        <span className="spinner" aria-hidden="true" />
         Loading checkout…
-      </p>
+      </div>
     )
   }
 
   if (!user) {
     return (
       <div className="page__message">
-        <p className="checkout-empty__text">Log in to check out.</p>
+        <span className="page__message-icon" aria-hidden="true">
+          👋
+        </span>
+        <p className="page__message-title">Log in to check out</p>
         <Link to="/login" className="btn btn--primary">
           Log in
         </Link>
@@ -65,9 +55,13 @@ function Checkout() {
   if (cart.items.length === 0) {
     return (
       <div className="page__message">
-        <p className="checkout-empty__text">Your cart is empty, so there is nothing to check out.</p>
+        <span className="page__message-icon" aria-hidden="true">
+          🛒
+        </span>
+        <p className="page__message-title">Your cart is empty</p>
+        <p>Add something to your cart and it will be ready to check out here.</p>
         <Link to="/" className="btn btn--primary">
-          Browse products
+          Start shopping
         </Link>
       </div>
     )
@@ -94,6 +88,7 @@ function Checkout() {
 
   return (
     <>
+      <CheckoutSteps current={2} />
       <Link to="/cart" className="back-link">
         ← Back to cart
       </Link>
@@ -101,13 +96,15 @@ function Checkout() {
 
       <div className="checkout">
         <form className="checkout__form" onSubmit={handleSubmit}>
-          <h2 className="checkout__heading">Delivery details</h2>
-
           {error && (
             <p className="auth-card__error" role="alert">
               {error}
             </p>
           )}
+
+          <h2 className="checkout__heading">
+            <span className="checkout__number">1</span> Who is it for?
+          </h2>
 
           <label className="field">
             <span className="field__label">Full name</span>
@@ -137,6 +134,10 @@ function Checkout() {
             />
           </label>
 
+          <h2 className="checkout__heading checkout__heading--next">
+            <span className="checkout__number">2</span> Where should we deliver?
+          </h2>
+
           <label className="field">
             <span className="field__label">Delivery address</span>
             <textarea
@@ -152,14 +153,18 @@ function Checkout() {
             <span className="field__hint">House number, street, city and PIN code</span>
           </label>
 
+          <h2 className="checkout__heading checkout__heading--next">
+            <span className="checkout__number">3</span> Confirm your order
+          </h2>
+
           <button
             type="submit"
-            className="btn btn--primary checkout__submit"
+            className="btn btn--accent btn--large checkout__submit"
             disabled={submitting}
           >
-            {submitting ? 'Placing order…' : 'Place Order'}
+            {submitting ? 'Placing order…' : `Place Order · ${formatPrice(cart.total)}`}
           </button>
-          <p className="checkout__note">This is a demo. No payment is taken.</p>
+          <p className="checkout__note">🔒 This is a demo store. No payment is taken.</p>
         </form>
 
         <aside className="checkout__summary">
@@ -168,6 +173,7 @@ function Checkout() {
           <ul className="summary-list">
             {cart.items.map((item) => (
               <li key={item.productId} className="summary-list__item">
+                <img className="summary-list__image" src={item.image} alt="" />
                 <span className="summary-list__name">
                   {item.name} <span className="summary-list__quantity">× {item.quantity}</span>
                 </span>
@@ -176,12 +182,22 @@ function Checkout() {
             ))}
           </ul>
 
-          <p className="checkout__total">
-            <span>
-              Total ({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})
-            </span>
-            <strong>{formatPrice(cart.total)}</strong>
-          </p>
+          <dl className="breakdown">
+            <div className="breakdown__row">
+              <dt>
+                Subtotal ({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})
+              </dt>
+              <dd>{formatPrice(cart.total)}</dd>
+            </div>
+            <div className="breakdown__row">
+              <dt>Delivery</dt>
+              <dd className="breakdown__free">Free</dd>
+            </div>
+            <div className="breakdown__row breakdown__row--total">
+              <dt>Total</dt>
+              <dd>{formatPrice(cart.total)}</dd>
+            </div>
+          </dl>
         </aside>
       </div>
     </>

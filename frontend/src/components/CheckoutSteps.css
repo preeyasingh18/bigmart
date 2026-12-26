@@ -1,0 +1,76 @@
+.steps {
+  display: flex;
+  max-width: 620px;
+  margin: 0 auto 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.steps__item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* The line joining each step to the one before it */
+.steps__item + .steps__item::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  right: calc(50% + 24px);
+  width: calc(100% - 48px);
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+}
+
+.steps__item--done + .steps__item::before {
+  background: var(--primary);
+}
+
+.steps__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--muted);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+}
+
+.steps__check {
+  width: 16px;
+  height: 16px;
+}
+
+.steps__item--current {
+  color: var(--ink);
+}
+
+.steps__item--current .steps__circle {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 5px var(--primary-soft);
+}
+
+.steps__item--done {
+  color: var(--primary);
+}
+
+.steps__item--done .steps__circle {
+  color: #fff;
+  background: var(--primary);
+  border-color: var(--primary);
+}

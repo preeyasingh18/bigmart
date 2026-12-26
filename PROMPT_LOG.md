@@ -175,3 +175,93 @@ A running record of every prompt given to Claude in this project, with a short s
 **Summary:** Backend: `routes/authRoutes.js` cookie is now `SameSite=None; Secure` in production and `Lax` locally; `server.js` sets `trust proxy` in production, cleans `CLIENT_URL` (spaces, trailing slashes, comma-separated list) and rejects data-changing requests from other origins; `package.json` gained a Node `engines` field; `.env.example` updated. Frontend: added `vercel.json` (SPA rewrite); `services/api.js` strips a trailing slash from `VITE_API_URL`; `.env.example` updated.
 
 **Status:** Completed — 15 checks pass in production mode and 15 in local mode on trial servers; frontend lint and build pass; no secrets in the build or in tracked files. Not yet tested on real Vercel/Render domains
+
+---
+
+## Entry #13 — 2026-12-26 23:25 IST
+
+**Prompt:**
+
+> Let's give our e-commerce project a complete, professional, and friendly brand identity, turning it from a generic Amazon clone into a delightful, modern, welcoming online store named 'ShopNest' (tagline: 'Everything you love, right at your doorstep').
+>
+> Important Constraint: Do NOT break or rewrite any of the core functional backend routes, database models, context, auth, cart, or order/checkout logic. Keep the current Vercel and Render deployment readiness completely intact.
+>
+> Tasks for UI/UX Transformation & Rebranding:
+>
+> Brand Identity & Theme:
+>
+> Rebrand everywhere as 'ShopNest' (replace 'ShopClone' and Amazon references in headers, titles, buttons, and alerts).
+>
+> Adopt a modern, friendly, warm color palette: Indigo/Deep Violet primary (#4F46E5), Coral/Warm Amber accent (#F59E0B), soft pastel background (#F8FAFC), crisp white cards, and refined typography.
+>
+> Hero Section & Brand Experience (No abrupt product dump):
+>
+> Instead of products suddenly appearing on load, design a warm, welcoming Hero Banner at the top of the homepage:
+>
+> Engaging headline: 'Find Comfort in Every Purchase' with a friendly subheader.
+>
+> Visual aesthetic with high-quality graphic accents, warm CTA button ('Explore Latest Collection'), and quick category badges (Electronics, Lifestyle, Home & Living, Accessories).
+>
+> Trust & Value Badges section right below the Hero:
+>
+> 🚚 Free & Fast Delivery (on orders over ₹999)
+>
+> 🔒 Secure Checkout (100% encrypted orders)
+>
+> 🔁 Easy 7-Day Returns (no questions asked)
+>
+> 💬 24/7 Friendly Support
+>
+> Smooth Loading & Interactivity:
+>
+> Replace the plain 'Loading products...' text with modern Skeleton Loader Cards or an elegant animated spinner so loading feels natural and fluid.
+>
+> Add a Search Bar and Category Filter Buttons (All, Electronics, Accessories, Home) so users can filter the 8 products easily.
+>
+> Add subtle, delightful CSS animations: gentle card fade-ins, hover lift effects, clean interactive badge chips ('Best Seller', 'New Arrival', 'Special Offer').
+>
+> Enhanced UI/UX Across All Pages:
+>
+> Navbar: Sleek floating layout with a friendly logo, interactive search input, cart icon with dynamic badge, user profile/greeting ('Hi, User'), and clear Auth buttons.
+>
+> Product Detail Page (ProductDetails.jsx): Beautiful 2-column layout with rating stars (e.g. ⭐ 4.8 / 120+ reviews), clear price tag, stock availability indicator, detailed specifications, and an animated 'Add to Cart' feedback state.
+>
+> Cart Page (Cart.jsx): Clean card layouts with item thumbnails, step counter (+/-), subtotal breakdown, and a clear 'Proceed to Checkout' progress path.
+>
+> Checkout & Order Success: Polished multi-step form feel, order breakdown summary card, and a delightful, celebratory Order Success page with confetti/checkmark styling.
+>
+> Footer: Professional, warm footer with quick links, contact, newsletter signup box, and trusted payment badge icons.
+>
+> Execution:
+>
+> Update frontend components, styling (App.css, page CSS), and pages as needed.
+>
+> Ensure full responsive design (looks beautiful on mobile and desktop).
+>
+> Test that npm run build passes with zero errors
+
+**Summary:** Rebranded the frontend as ShopNest with a new indigo/amber theme. New components in `frontend/src/components/` (`Hero`, `Footer`, `SearchBar`, `AddToCartButton`, `RatingStars`, `CheckoutSteps`, `OrderSuccess`, `ProductCardSkeleton`, `Icons`) and `data/productExtras.js` (sample categories, badges, ratings, specs); restyled `App.jsx`, `index.css`, `App.css`, `index.html`, favicon and every page and its CSS. Backend untouched except the `package.json` description; the cart context only gained a true/false return value for button feedback.
+
+**Status:** Completed — lint and `npm run build` pass; full shopping flow (search, filter, signup, add to cart, cart, checkout, order success, logout) checked in a headless browser at desktop and phone widths. Ratings, stock status, specs, newsletter and contact email are sample/display-only
+
+---
+
+## Entry #14 — 2026-12-26 23:32 IST
+
+**Prompt:**
+
+> Rename the e-commerce app to "BigMart" with a "BM" logo — do NOT touch any backend code, auth logic, cart functionality, or deployment configuration:
+>
+> 1. Navbar Logo & Brand Name (Top-Left Corner):
+>    - Replace the current brand name/logo in the navbar with a clean inline SVG icon showing bold capital letters "BM" inside a rounded/circular outline, followed by the text "BigMart" (bold, no underline).
+>    - Keep it clickable so it still navigates to "/".
+>
+> 2. Browser Tab Title & Brand References:
+>    - Update the <title> in frontend/index.html to "BigMart".
+>    - Replace any remaining "ShopClone" or "ShopNest" text in frontend/ with "BigMart".
+>
+> Run `npm run build` inside frontend/ to verify there are no errors.
+
+**Summary:** Renamed the frontend from ShopNest to BigMart. New inline SVG "BM" circle logo in `frontend/src/components/Icons.jsx` (used by the navbar and footer) and matching `public/favicon.svg`; `index.html` title is now "BigMart"; brand text replaced in `App.jsx`, `Hero`, `Footer`, `OrderSuccess`, `Cart`, `Login`, `Signup`, `NotFound` and `index.css`. No backend, auth, cart or deployment files changed.
+
+**Status:** Completed — lint and `npm run build` pass; logo, tab title and the link to "/" checked in a browser

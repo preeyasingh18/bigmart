@@ -35,7 +35,11 @@ function Signup() {
 
   return (
     <div className="auth-card">
-      <h1 className="auth-card__title">Create account</h1>
+      <span className="auth-card__icon" aria-hidden="true">
+        ✨
+      </span>
+      <h1 className="auth-card__title">Join BigMart</h1>
+      <p className="auth-card__subtitle">Create your account in under a minute.</p>
 
       {error && (
         <p className="auth-card__error" role="alert">

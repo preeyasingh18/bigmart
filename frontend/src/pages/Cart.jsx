@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/authContext'
 import { useCart } from '../context/cartContext'
+import CheckoutSteps from '../components/CheckoutSteps'
 import './Cart.css'
 
 const MAX_QUANTITY = 99
@@ -15,16 +16,21 @@ function Cart() {
 
   if (authLoading || loading) {
     return (
-      <p className="page__message" role="status">
+      <div className="page__message" role="status">
+        <span className="spinner" aria-hidden="true" />
         Loading your cart…
-      </p>
+      </div>
     )
   }
 
   if (!user) {
     return (
       <div className="page__message">
-        <p className="cart-empty__text">Log in to see your cart.</p>
+        <span className="page__message-icon" aria-hidden="true">
+          👋
+        </span>
+        <p className="page__message-title">Log in to see your cart</p>
+        <p>Your cart is saved to your BigMart account, so it follows you everywhere.</p>
         <Link to="/login" className="btn btn--primary">
           Log in
         </Link>
@@ -35,9 +41,13 @@ function Cart() {
   if (cart.items.length === 0) {
     return (
       <div className="page__message">
-        <p className="cart-empty__text">Your cart is empty.</p>
+        <span className="page__message-icon" aria-hidden="true">
+          🛒
+        </span>
+        <p className="page__message-title">Your cart is empty</p>
+        <p>Let’s find something you’ll love.</p>
         <Link to="/" className="btn btn--primary">
-          Browse products
+          Start shopping
         </Link>
       </div>
     )
@@ -45,6 +55,7 @@ function Cart() {
 
   return (
     <>
+      <CheckoutSteps current={1} />
       <h1 className="page__title">Your cart</h1>
 
       <div className="cart">
@@ -103,13 +114,32 @@ function Cart() {
         </ul>
 
         <aside className="cart__summary">
-          <p className="cart__summary-label">
-            Total ({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})
-          </p>
-          <p className="cart__summary-total">{formatPrice(cart.total)}</p>
-          <Link to="/checkout" className="btn btn--primary cart__checkout">
-            Proceed to checkout
+          <h2 className="cart__summary-title">Order summary</h2>
+
+          <dl className="breakdown">
+            <div className="breakdown__row">
+              <dt>
+                Subtotal ({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})
+              </dt>
+              <dd>{formatPrice(cart.total)}</dd>
+            </div>
+            <div className="breakdown__row">
+              <dt>Delivery</dt>
+              <dd className="breakdown__free">Free</dd>
+            </div>
+            <div className="breakdown__row breakdown__row--total">
+              <dt>Total</dt>
+              <dd>{formatPrice(cart.total)}</dd>
+            </div>
+          </dl>
+
+          <Link to="/checkout" className="btn btn--primary btn--large cart__checkout">
+            Proceed to Checkout →
           </Link>
+          <Link to="/" className="cart__continue">
+            Continue shopping
+          </Link>
+          <p className="cart__secure">🔒 Secure checkout · 🔁 Easy 7-day returns</p>
         </aside>
       </div>
     </>

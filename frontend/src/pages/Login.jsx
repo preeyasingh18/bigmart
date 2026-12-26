@@ -36,7 +36,11 @@ function Login() {
 
   return (
     <div className="auth-card">
-      <h1 className="auth-card__title">Log in</h1>
+      <span className="auth-card__icon" aria-hidden="true">
+        👋
+      </span>
+      <h1 className="auth-card__title">Welcome back</h1>
+      <p className="auth-card__subtitle">Log in to your BigMart account.</p>
 
       {message && !error && <p className="auth-card__info">{message}</p>}
 

@@ -1,0 +1,174 @@
+.success {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px 28px 36px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: fade-up 0.5s ease both;
+}
+
+/* ---------- Confetti ---------- */
+.success__confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.success__piece {
+  position: absolute;
+  top: -16px;
+  width: 9px;
+  height: 14px;
+  opacity: 0;
+  animation: confetti-fall 2.4s ease-in 2 both;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(520px) rotate(540deg);
+  }
+}
+
+/* ---------- Animated tick ---------- */
+.success__tick {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--success-soft);
+  animation: pop 0.5s ease 0.7s;
+}
+
+.success__tick-circle,
+.success__tick-mark {
+  stroke: var(--success);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* stroke-dasharray/offset make the line "draw itself" */
+.success__tick-circle {
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  animation: draw 0.6s ease forwards;
+}
+
+.success__tick-mark {
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: draw 0.35s ease 0.55s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Text ---------- */
+.success > *:not(.success__confetti) {
+  position: relative; /* keeps the text above the confetti layer */
+}
+
+.success__title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.success__text {
+  margin: 0 0 22px;
+}
+
+.success__label {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.success__id {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 10px 16px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-soft);
+  border: 1px dashed #a5b4fc;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+  user-select: all; /* one click selects the whole ID for copying */
+}
+
+.success__items {
+  margin: 0 0 16px;
+  padding: 6px 16px;
+  list-style: none;
+  text-align: left;
+  font-size: 14px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+
+.success__item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.success__quantity {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.success__item--total {
+  border-bottom: none;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.success__address {
+  margin: 0 0 26px;
+  font-size: 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.success__address strong {
+  display: block;
+  color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  .success {
+    padding: 32px 18px 28px;
+  }
+
+  .success__title {
+    font-size: 23px;
+  }
+
+  .success .btn {
+    width: 100%;
+  }
+}

@@ -29,8 +29,8 @@ export function useAddToCart() {
   return function handleAddToCart(product) {
     if (!user) {
       navigate('/login', { state: { message: 'Log in to add items to your cart.' } })
-      return
+      return false
     }
-    addToCart(product.id, product.name)
+    return addToCart(product.id, product.name) // true once it is saved
   }
 }
