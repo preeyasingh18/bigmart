@@ -1,4 +1,5 @@
-<img width="1917" height="803" alt="BigMart Screenshot" src="https://github.com/user-attachments/assets/3285983c-79ea-49fb-a20c-f2258ac8ff21" />
+<<img width="1893" height="1023" alt="image" src="https://github.com/user-attachments/assets/8fa539dc-2c3a-4acf-bdea-7c9900ce6fb3" />
+
 
 # BigMart — Full-Stack E-Commerce App
 
