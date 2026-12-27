@@ -8,7 +8,7 @@ const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replac
 
 const api = axios.create({
   baseURL: API_URL,
-  timeout: 10000, // give up after 10 seconds instead of waiting forever
+  timeout: 60000, // give up after 10 seconds instead of waiting forever
   withCredentials: true, // send and receive the login cookie
 })
 
